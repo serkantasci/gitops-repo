@@ -6,8 +6,9 @@ metadata:
 spec:
   project: default
 
+  # This points to your GitOps repo
   source:
-    repoURL: https://github.com/YOUR_USERNAME/gitops-repo.git
+    repoURL: git@github.com:serkantasci/gitops-repo.git
     targetRevision: HEAD
     path: platform
 
@@ -17,5 +18,8 @@ spec:
 
   syncPolicy:
     automated:
-      prune: true
-      selfHeal: true
+      prune: true       # delete resources removed from Git
+      selfHeal: true    # auto-fix drift
+
+  syncOptions:
+    - CreateNamespace=true
